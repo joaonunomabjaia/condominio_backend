@@ -1,0 +1,59 @@
+Manifest-Version: 1.0
+Class-Path: resources/ classes/ libs/micronaut-data-hibernate-jpa-4.10.5
+ .jar libs/micronaut-data-jpa-4.10.5.jar libs/micronaut-email-javamail-2
+ .7.0.jar libs/micronaut-email-javamail-composer-2.7.0.jar libs/micronau
+ t-email-2.7.0.jar libs/micronaut-liquibase-6.6.1.jar libs/micronaut-sec
+ urity-jwt-4.11.2.jar libs/micronaut-serde-jackson-2.12.1.jar libs/micro
+ naut-jdbc-hikari-6.0.2.jar libs/micronaut-hibernate-jpa-6.0.2.jar libs/
+ micronaut-validation-4.8.0.jar libs/micronaut-data-runtime-4.10.5.jar l
+ ibs/micronaut-data-model-4.10.5.jar libs/micronaut-data-tx-hibernate-4.
+ 10.5.jar libs/micronaut-security-4.11.2.jar libs/micronaut-reactor-3.6.
+ 0.jar libs/micronaut-data-tx-jdbc-4.10.5.jar libs/micronaut-data-connec
+ tion-jdbc-4.10.5.jar libs/micronaut-jdbc-6.0.2.jar libs/micronaut-serde
+ -support-2.12.1.jar libs/micronaut-serde-api-2.12.1.jar libs/micronaut-
+ data-tx-4.10.5.jar libs/micronaut-data-connection-hibernate-4.10.5.jar 
+ libs/micronaut-security-annotations-4.11.2.jar libs/micronaut-data-conn
+ ection-4.10.5.jar libs/micronaut-http-server-netty-4.7.11.jar libs/micr
+ onaut-http-client-4.7.11.jar libs/micronaut-websocket-4.7.11.jar libs/m
+ icronaut-http-client-core-4.7.11.jar libs/micronaut-http-netty-4.7.11.j
+ ar libs/micronaut-http-server-4.7.11.jar libs/micronaut-jackson-core-4.
+ 7.11.jar libs/micronaut-json-core-4.7.11.jar libs/micronaut-management-
+ 4.7.11.jar libs/micronaut-router-4.7.11.jar libs/micronaut-http-4.7.11.
+ jar libs/liquibase-core-4.29.2.jar libs/rxjava-2.2.21.jar libs/jakarta.
+ mail-1.6.7.jar libs/jsoup-1.18.1.jar libs/spring-security-crypto-5.8.5.
+ jar libs/swagger-jaxrs2-2.1.11.jar libs/swagger-integration-2.1.11.jar 
+ libs/swagger-core-2.2.26.jar libs/swagger-annotations-2.2.26.jar libs/s
+ wagger-models-2.2.26.jar libs/micronaut-context-propagation-4.7.11.jar 
+ libs/micronaut-discovery-core-4.7.11.jar libs/micronaut-context-4.7.11.
+ jar libs/micronaut-aop-4.7.11.jar libs/micronaut-buffer-netty-4.7.11.ja
+ r libs/micronaut-inject-4.7.11.jar libs/logback-classic-1.5.15.jar libs
+ /postgresql-42.7.4.jar libs/reactor-core-3.6.10.jar libs/micronaut-core
+ -reactive-4.7.11.jar libs/reactive-streams-1.0.4.jar libs/jakarta.activ
+ ation-1.2.1.jar libs/jackson-jaxrs-json-provider-2.17.2.jar libs/jackso
+ n-dataformat-yaml-2.17.2.jar libs/jackson-datatype-jsr310-2.17.2.jar li
+ bs/jackson-jaxrs-base-2.17.2.jar libs/jackson-module-jaxb-annotations-2
+ .17.2.jar libs/jackson-core-2.17.2.jar libs/jackson-databind-2.17.2.jar
+  libs/jackson-annotations-2.17.2.jar libs/classgraph-4.8.95.jar libs/ja
+ vassist-3.25.0-GA.jar libs/hibernate-core-6.6.2.Final.jar libs/jaxb-run
+ time-4.0.2.jar libs/jaxb-core-4.0.2.jar libs/jakarta.xml.bind-api-4.0.0
+ .jar libs/opencsv-5.9.jar libs/commons-text-1.12.0.jar libs/commons-lan
+ g3-3.17.0.jar libs/micronaut-core-4.7.11.jar libs/HikariCP-6.0.0.jar li
+ bs/slf4j-api-2.0.16.jar libs/jakarta.validation-api-3.1.0.jar libs/jaka
+ rta.annotation-api-2.1.1.jar libs/netty-handler-proxy-4.1.116.Final.jar
+  libs/netty-codec-http2-4.1.116.Final.jar libs/netty-codec-http-4.1.116
+ .Final.jar libs/netty-codec-socks-4.1.116.Final.jar libs/netty-handler-
+ 4.1.116.Final.jar libs/netty-codec-4.1.116.Final.jar libs/netty-transpo
+ rt-native-unix-common-4.1.116.Final.jar libs/netty-transport-4.1.116.Fi
+ nal.jar libs/netty-buffer-4.1.116.Final.jar libs/netty-resolver-4.1.116
+ .Final.jar libs/netty-common-4.1.116.Final.jar libs/snakeyaml-2.3.jar l
+ ibs/jakarta.mail-api-2.1.3.jar libs/logback-core-1.5.15.jar libs/nimbus
+ -jose-jwt-9.41.2.jar libs/jakarta.persistence-api-3.1.0.jar libs/jakart
+ a.transaction-api-2.0.1.jar libs/byte-buddy-1.15.10.jar libs/jakarta.in
+ ject-api-2.0.1.jar libs/jaxb-api-2.3.1.jar libs/commons-io-2.16.1.jar l
+ ibs/commons-collections4-4.4.jar libs/checker-qual-3.42.0.jar libs/jbos
+ s-logging-3.5.0.Final.jar libs/hibernate-commons-annotations-7.0.3.Fina
+ l.jar libs/jandex-3.2.0.jar libs/classmate-1.5.1.jar libs/antlr4-runtim
+ e-4.13.0.jar libs/angus-activation-2.0.0.jar libs/jakarta.activation-ap
+ i-2.1.3.jar libs/txw2-4.0.2.jar libs/istack-commons-runtime-4.1.1.jar
+Main-Class: com.tres_m.Application
+

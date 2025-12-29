@@ -1,0 +1,1 @@
+import{a}from"./index-Cvpd8Lhu.js";const t=a.create({baseURL:"https://api.example.com"}),i=({app:o})=>{o.config.globalProperties.$axios=a,o.config.globalProperties.$api=t};export{t as api,i as default};

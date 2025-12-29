@@ -1,0 +1,2085 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.4.xsd">
+
+    <changeSet id="001" author="joao">
+        <createTable tableName="provinces">
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false" unique="true"/>
+            </column>
+            <column name="code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)" />
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="life_cycle_status" type="VARCHAR(100)" defaultValue="ACTIVE"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="002" author="joao">
+        <createTable tableName="districts">
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false" unique="true"/>
+            </column>
+            <column name="code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="province_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="life_cycle_status" type="VARCHAR(100)" defaultValue="ACTIVE"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="districts"
+                baseColumnNames="province_uuid"
+                referencedTableName="provinces"
+                referencedColumnNames="uuid"
+                constraintName="fk_districts_province"/>
+    </changeSet>
+
+    <changeSet id="003" author="joao">
+        <createTable tableName="settings">
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false" unique="true"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="life_cycle_status" type="VARCHAR(100)" defaultValue="ACTIVE"/>
+
+            <column name="designation" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="setting_value" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="setting_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+
+    <changeSet id="insert-provinces-20240731" author="joao.mabjaia">
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="code" value="1"/>
+            <column name="description" value="Cidade De Maputo"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="code" value="2"/>
+            <column name="description" value="Maputo"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="code" value="3"/>
+            <column name="description" value="Gaza"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="code" value="4"/>
+            <column name="description" value="Inhambane"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="code" value="5"/>
+            <column name="description" value="Sofala"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="code" value="6"/>
+            <column name="description" value="Manica"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="code" value="7"/>
+            <column name="description" value="Tete"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="code" value="8"/>
+            <column name="description" value="Zambézia"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="code" value="9"/>
+            <column name="description" value="Nampula"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="code" value="10"/>
+            <column name="description" value="Cabo Delgado"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="provinces" >
+            <column name="created_at" valueDate="2024-06-11T07:20:33"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="code" value="11"/>
+            <column name="description" value="Niassa"/>
+            <column name="updated_by" value=""/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="insert-districts-20250801" author="joao.mabjaia">
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="42d51a33f6b14ae18ede79424caaaa32"/>
+            <column name="code" value="1"/>
+            <column name="description" value="Alto Molocué"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="4f0429402b874965abc4075d69a8f467"/>
+            <column name="code" value="1"/>
+            <column name="description" value="Chinde"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="63f883e3abe04d239d3d97d6b5c6d961"/>
+            <column name="code" value="1"/>
+            <column name="description" value="Derre"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="a5f7577d654f487f8b4ebc6da1618804"/>
+            <column name="code" value="1"/>
+            <column name="description" value="Gilé"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="c07de02e47b94371a49784c21a65cc5c"/>
+            <column name="code" value="5"/>
+            <column name="description" value="Ile"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="13ebdc9e072e44df9f8a229b617e2b46"/>
+            <column name="code" value="6"/>
+            <column name="description" value="Inhassunge"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="5bf58df1af664ca884f5219cde358f46"/>
+            <column name="code" value="7"/>
+            <column name="description" value="Luabo"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="156f67033d674088895ed0758271aceb"/>
+            <column name="code" value="8"/>
+            <column name="description" value="Maganja da Costa"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="d207503f03d1405eb869c5166f426efa"/>
+            <column name="code" value="9"/>
+            <column name="description" value="Mocubela"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="e2481bc0e68a4e00a2df7b9bbdd2339e"/>
+            <column name="code" value="10"/>
+            <column name="description" value="Mopeia"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="d7d7e7ad1d124d6b987a1629b3223f3b"/>
+            <column name="code" value="11"/>
+            <column name="description" value="Morrumbala"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="2d80fcb8983b4f99b28098b5b5b88aaa"/>
+            <column name="code" value="12"/>
+            <column name="description" value="Mulevala"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="6d62ea246c354c8d98c07b15b3bc7a91"/>
+            <column name="code" value="13"/>
+            <column name="description" value="Namacurra"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-05-29 23:44:42"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="143ba0b57e8940b3bafdd9e9ecf7ec4c"/>
+            <column name="code" value="14"/>
+            <column name="description" value="Pebane"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2017-07-03 13:11:18"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="d31818c67c60493b82209cb4483b66a4"/>
+            <column name="code" value="15"/>
+            <column name="description" value="Quelimane"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2018-11-15 01:19:27"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="2db99307c18d483cb21acf768a942654"/>
+            <column name="code" value="16"/>
+            <column name="description" value="Gurue"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2018-11-15 01:19:27"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="949d9059dea94cfcb6ea91ca9ec5559d"/>
+            <column name="code" value="17"/>
+            <column name="description" value="Lugela"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2018-11-15 01:19:27"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="c43a91392f36454cacba893d9a222cbb"/>
+            <column name="code" value="18"/>
+            <column name="description" value="Milange"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2018-11-15 01:19:28"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="6ae15585b06e4eb4bf4f793e55a1ae60"/>
+            <column name="code" value="19"/>
+            <column name="description" value="Molumbo"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2018-11-15 01:19:28"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="de1134fc7cd149eeb3a3831081731df2"/>
+            <column name="code" value="20"/>
+            <column name="description" value="Namarroi"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2018-11-15 01:19:28"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="b4a732ed652e46038a3c006347fae64f"/>
+            <column name="code" value="21"/>
+            <column name="description" value="Nicoadala"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2018-12-02 20:09:21"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="6a947458f4614ec0a18c1f9f44d9c968"/>
+            <column name="code" value="22"/>
+            <column name="description" value="Mocuba"/>
+            <column name="province_uuid" value="5d20d9f2-d6c4-4de7-b389-2fc65ce3b896"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40dcd29-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="23"/>
+            <column name="description" value="Ancuabe"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40dcece-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="24"/>
+            <column name="description" value="Balama"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40dcf27-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="25"/>
+            <column name="description" value="Chiure"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ddc65-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="26"/>
+            <column name="description" value="Ibo"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ddd12-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="27"/>
+            <column name="description" value="Macomia"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ddd5e-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="28"/>
+            <column name="description" value="Mecufi"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ddd9d-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="29"/>
+            <column name="description" value="Meluco"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40de62f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="30"/>
+            <column name="description" value="Metuge"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40deb7a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="31"/>
+            <column name="description" value="Mocimboa Da Praia"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40debe4-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="32"/>
+            <column name="description" value="Montepuez"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40df668-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="33"/>
+            <column name="description" value="Mueda"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e01ee-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="34"/>
+            <column name="description" value="Muidumbe"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e0257-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="35"/>
+            <column name="description" value="Namuno"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e0292-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="36"/>
+            <column name="description" value="Nangade"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e02d2-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="37"/>
+            <column name="description" value="Palma"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e135e-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="38"/>
+            <column name="description" value="Pemba"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e13ad-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="39"/>
+            <column name="description" value="Quissanga"/>
+            <column name="province_uuid" value="e4448c7b-2e6f-4d57-b94d-f659efb82bc1"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e3cbf-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="40"/>
+            <column name="description" value="Kamavota"/>
+            <column name="province_uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e71c5-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="41"/>
+            <column name="description" value="Kamaxakeni"/>
+            <column name="province_uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e7244-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="42"/>
+            <column name="description" value="Kampfumu"/>
+            <column name="province_uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e7a4a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="43"/>
+            <column name="description" value="Kamubukwana"/>
+            <column name="province_uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e7fbb-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="44"/>
+            <column name="description" value="Kanyaka"/>
+            <column name="province_uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e865c-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="45"/>
+            <column name="description" value="Katembe"/>
+            <column name="province_uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e8a3f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="46"/>
+            <column name="description" value="Nlhamankulu"/>
+            <column name="province_uuid" value="e1b087f1-f370-40c4-9659-f90366d88c02"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e8a8c-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="47"/>
+            <column name="description" value="Bilene"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e8ffa-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="48"/>
+            <column name="description" value="Chibuto"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e93f0-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="49"/>
+            <column name="description" value="Chicualacuala"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e9826-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="50"/>
+            <column name="description" value="Chigubo"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e9c64-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="51"/>
+            <column name="description" value="Chokwe"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e9cb3-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="52"/>
+            <column name="description" value="Chonguene"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40e9cf0-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="53"/>
+            <column name="description" value="Guija"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ea086-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="54"/>
+            <column name="description" value="Limpopo"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ea8a7-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="55"/>
+            <column name="description" value="Mabalane"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ea8ef-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="56"/>
+            <column name="description" value="Mandlakaze"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ead5f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="57"/>
+            <column name="description" value="Mapai"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eada3-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="58"/>
+            <column name="description" value="Massangena"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eadd9-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="59"/>
+            <column name="description" value="Massingir"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eb1d3-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="60"/>
+            <column name="description" value="Xai-Xai"/>
+            <column name="province_uuid" value="0e2a4a85-e726-4187-802a-07bc14298c06"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eb5cb-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="61"/>
+            <column name="description" value="Funhalouro"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eb98f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="62"/>
+            <column name="description" value="Govuro"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eb9f8-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="63"/>
+            <column name="description" value="Homoine"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ec3c8-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="64"/>
+            <column name="description" value="Inhambane"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ec413-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="65"/>
+            <column name="description" value="Inharrime"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ec9dc-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="66"/>
+            <column name="description" value="Inhassoro"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ecd9f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="67"/>
+            <column name="description" value="Jangamo"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ed13f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="68"/>
+            <column name="description" value="Mabote"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ed187-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="69"/>
+            <column name="description" value="Massinga"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ed5f0-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="70"/>
+            <column name="description" value="Maxixe"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ed635-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="71"/>
+            <column name="description" value="Morrumbene"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ed66e-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="72"/>
+            <column name="description" value="Panda"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ed6a9-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="73"/>
+            <column name="description" value="Vilankulo"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eda3a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="74"/>
+            <column name="description" value="Zavala"/>
+            <column name="province_uuid" value="8b2a8c5f-d47e-43d2-b8f9-73e6f8c4d59c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40edeb2-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="75"/>
+            <column name="description" value="Barue"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40edf10-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="76"/>
+            <column name="description" value="Chimoio"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ee12a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="77"/>
+            <column name="description" value="Gondola"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ee544-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="78"/>
+            <column name="description" value="Guro"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ee906-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="79"/>
+            <column name="description" value="Macate"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eecf1-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="80"/>
+            <column name="description" value="Machaze"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ef09c-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="81"/>
+            <column name="description" value="Macossa"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ef5db-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="82"/>
+            <column name="description" value="Manica"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40ef987-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="83"/>
+            <column name="description" value="Mossurize"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40efee0-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="84"/>
+            <column name="description" value="Sussundenga"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eff33-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="85"/>
+            <column name="description" value="Tambara"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40eff8b-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="86"/>
+            <column name="description" value="Vanduzi"/>
+            <column name="province_uuid" value="e196df70-531e-42a9-bc74-b07dc2a10e2d"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f048f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="87"/>
+            <column name="description" value="Boane"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f04f1-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="88"/>
+            <column name="description" value="Magude"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f052f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="89"/>
+            <column name="description" value="Manhiça"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f0564-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="90"/>
+            <column name="description" value="Marracuene"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f059e-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="91"/>
+            <column name="description" value="Matola"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f05d4-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="92"/>
+            <column name="description" value="Matutuine"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f061a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="93"/>
+            <column name="description" value="Moamba"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f0654-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="94"/>
+            <column name="description" value="Namaacha"/>
+            <column name="province_uuid" value="3ae7c65d-7d02-48a1-b665-0ec8d54c6047"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f068c-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="95"/>
+            <column name="description" value="Angoche"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f06c9-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="96"/>
+            <column name="description" value="Erati"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f0aca-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="97"/>
+            <column name="description" value="Ilha De Moçambique"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f0c42-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="98"/>
+            <column name="description" value="Lalaua"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f0dac-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="99"/>
+            <column name="description" value="Larde"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f0df5-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="100"/>
+            <column name="description" value="Liupo"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f0e2f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="101"/>
+            <column name="description" value="Malema"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f12c4-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="102"/>
+            <column name="description" value="Meconta"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f1313-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="103"/>
+            <column name="description" value="Mecuburi"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f134a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="104"/>
+            <column name="description" value="Memba"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f18d8-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="105"/>
+            <column name="description" value="Mogincual"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f1e72-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="106"/>
+            <column name="description" value="Mogovolas"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f1eea-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="107"/>
+            <column name="description" value="Moma"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f1f55-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="108"/>
+            <column name="description" value="Monapo"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f2891-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="109"/>
+            <column name="description" value="Mossuril"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f2c91-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="110"/>
+            <column name="description" value="Muecate"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f2d0e-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="111"/>
+            <column name="description" value="Murrupula"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f2d6a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="112"/>
+            <column name="description" value="Nacala"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f2dc9-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="113"/>
+            <column name="description" value="Nacala-A-Velha"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f3274-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="114"/>
+            <column name="description" value="Nacaroa"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f32c1-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="115"/>
+            <column name="description" value="Nampula"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f32fb-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="116"/>
+            <column name="description" value="Rapale"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f3334-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="117"/>
+            <column name="description" value="Ribaue"/>
+            <column name="province_uuid" value="0acb4fcb-3068-4c3b-bcd1-4ac08a30f5a6"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f34a8-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="118"/>
+            <column name="description" value="Chimbonila"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f34ef-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="119"/>
+            <column name="description" value="Cuamba"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f38a8-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="120"/>
+            <column name="description" value="Lago"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f38ef-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="121"/>
+            <column name="description" value="Lichinga"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f5020-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="122"/>
+            <column name="description" value="Majune"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f55e3-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="123"/>
+            <column name="description" value="Mandimba"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f5632-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="124"/>
+            <column name="description" value="Marrupa"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f59d8-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="125"/>
+            <column name="description" value="Maua"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f5d81-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="126"/>
+            <column name="description" value="Mavago"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f5dc6-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="127"/>
+            <column name="description" value="Mecanhelas"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f63c7-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="128"/>
+            <column name="description" value="Mecula"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f641b-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="129"/>
+            <column name="description" value="Metarica"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f67d2-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="130"/>
+            <column name="description" value="Muembe"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f6817-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="131"/>
+            <column name="description" value="Ngauma"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f684f-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="132"/>
+            <column name="description" value="Nipepe"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f6889-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="133"/>
+            <column name="description" value="Sanga"/>
+            <column name="province_uuid" value="64886e9d-ee7c-486e-8083-8cef4601ec5c"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f68c1-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="134"/>
+            <column name="description" value="Beira"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f6e49-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="135"/>
+            <column name="description" value="Buzi"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f72e3-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="136"/>
+            <column name="description" value="Caia"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7331-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="137"/>
+            <column name="description" value="Chemba"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f73dd-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="138"/>
+            <column name="description" value="Cheringoma"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7415-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="139"/>
+            <column name="description" value="Chibabava"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f744b-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="140"/>
+            <column name="description" value="Dondo"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7485-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="141"/>
+            <column name="description" value="Gorongosa"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f74b7-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="142"/>
+            <column name="description" value="Machanga"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f74e6-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="143"/>
+            <column name="description" value="Maringue"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7517-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="144"/>
+            <column name="description" value="Marromeu"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7548-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="145"/>
+            <column name="description" value="Muanza"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7577-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="146"/>
+            <column name="description" value="Nhamatanda"/>
+            <column name="province_uuid" value="96996fd8-6fcb-48de-a12e-25916dfc8b20"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f75af-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="147"/>
+            <column name="description" value="Angonia"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f75df-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="148"/>
+            <column name="description" value="Cahora Bassa"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7610-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="149"/>
+            <column name="description" value="Changara"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7641-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="150"/>
+            <column name="description" value="Chifunde"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7679-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="151"/>
+            <column name="description" value="Chiuta"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f76aa-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="152"/>
+            <column name="description" value="Doa"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f76da-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="153"/>
+            <column name="description" value="Macanga"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7709-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="154"/>
+            <column name="description" value="Magoe"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7739-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="155"/>
+            <column name="description" value="Marara"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f7770-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="156"/>
+            <column name="description" value="Maravia"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f77a1-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="157"/>
+            <column name="description" value="Moatize"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f790e-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="158"/>
+            <column name="description" value="Mutarara"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f794a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="159"/>
+            <column name="description" value="Tete"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f797a-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="160"/>
+            <column name="description" value="Tsangano"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+        <insert tableName="districts" >
+            <column name="created_at" value="2023-06-01 15:58:08"/>
+            <column name="created_by" value="151b0683-7b05-445e-844c-953b15c7ac2d"/>
+            <column name="life_cycle_status" value="ACTIVE"/>
+            
+            <column name="uuid" value="f40f79ac-ff03-11ed-a726-0242ac150002"/>
+            <column name="code" value="161"/>
+            <column name="description" value="Zumbu"/>
+            <column name="province_uuid" value="9db17123-108e-442f-b108-6a1cc272d91b"/>
+            <column name="updated_by" value=""/>
+        </insert>
+
+
+    </changeSet>
+
+</databaseChangeLog>

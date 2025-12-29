@@ -1,0 +1,3 @@
+com.tres_m.DeducedEnvironmentConfigurer
+com.tres_m.NettyPropertiesAOTContextConfigurer
+com.tres_m.AOTApplicationContextConfigurer

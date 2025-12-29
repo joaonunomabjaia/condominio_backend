@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.4.xsd">
+
+    <!-- Complex -->
+    <changeSet id="create-complexes" author="jnmabjaia">
+        <createTable tableName="complexes">
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Complex fields -->
+            <column name="complex_short_name" type="VARCHAR(10)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="complex_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="license_start_date" type="TIMESTAMP"/>
+            <column name="license_end_date" type="TIMESTAMP"/>
+            <column name="license_key" type="VARCHAR(100)"/>
+            <column name="administrative_minimum_quorum" type="INT"/>
+            <column name="number_of_properties" type="INT"/>
+            <column name="access_device_months_after_payment" type="INT"/>
+            <column name="vehicles_limit" type="INT"/>
+            <column name="access_devices_limit" type="INT"/>
+            <column name="complex_vat" type="DOUBLE"/>
+
+            <!-- logo como bytea -->
+            <column name="complex_logo" type="BYTEA"/>
+
+            <column name="district_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bairro_ou_localidade" type="VARCHAR(150)"/>
+            <column name="complex_address" type="VARCHAR(150)"/>
+            <column name="latitude" type="VARCHAR(50)"/>
+            <column name="longitude" type="VARCHAR(50)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="complexes"
+                baseColumnNames="district_uuid"
+                referencedTableName="districts"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_district"/>
+    </changeSet>
+
+    <!-- Property -->
+    <changeSet id="create-properties" author="jnmabjaia">
+        <createTable tableName="properties">
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Property fields -->
+            <column name="property_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="property_type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="property_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="property_short_name" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="accountable_balance" type="DECIMAL(12,2)" defaultValueNumeric="0.00"/>
+            <column name="available_balance" type="DECIMAL(12,2)" defaultValueNumeric="0.00"/>
+
+            <column name="complex_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Foreign key para Complex -->
+        <addForeignKeyConstraint
+                baseTableName="properties"
+                baseColumnNames="complex_uuid"
+                referencedTableName="complexes"
+                referencedColumnNames="uuid"
+                constraintName="fk_properties_complex"/>
+
+        <!-- Unicidade de property_id por complex -->
+        <addUniqueConstraint
+                tableName="properties"
+                columnNames="complex_uuid, property_id"
+                constraintName="uk_properties_complex_propertyid"/>
+    </changeSet>
+
+
+    <!-- Contact -->
+    <changeSet id="create-contacts" author="jnmabjaia">
+        <createTable tableName="contacts">
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Contact fields -->
+            <column name="property_uuid" type="VARCHAR(50)"/>
+            <column name="person_uuid" type="VARCHAR(50)"/>
+            <column name="contact_name" type="VARCHAR(100)"/>
+            <column name="is_active" type="BOOLEAN"/>
+            <column name="contact_start_date" type="TIMESTAMP"/>
+            <column name="contact_end_date" type="TIMESTAMP"/>
+            <column name="contact_priority" type="INT"/>
+        </createTable>
+
+        <!-- Foreign keys -->
+        <addForeignKeyConstraint
+                baseTableName="contacts"
+                baseColumnNames="property_uuid"
+                referencedTableName="properties"
+                referencedColumnNames="uuid"
+                constraintName="fk_contacts_property"/>
+
+        <addForeignKeyConstraint
+                baseTableName="contacts"
+                baseColumnNames="person_uuid"
+                referencedTableName="person"
+                referencedColumnNames="uuid"
+                constraintName="fk_contacts_person"/>
+    </changeSet>
+
+
+    <!-- PropertyLandlord -->
+    <changeSet id="create-property-landlords" author="jnmabjaia">
+        <createTable tableName="property_landlords">
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- PropertyLandlord fields -->
+            <column name="user_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="property_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_resident" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="ownership_percentage" type="DECIMAL(10,2)"/>
+        </createTable>
+
+        <!-- Foreign keys -->
+        <addForeignKeyConstraint
+                baseTableName="property_landlords"
+                baseColumnNames="user_uuid"
+                referencedTableName="users"
+                referencedColumnNames="uuid"
+                constraintName="fk_property_landlords_user"/>
+
+        <addForeignKeyConstraint
+                baseTableName="property_landlords"
+                baseColumnNames="property_uuid"
+                referencedTableName="properties"
+                referencedColumnNames="uuid"
+                constraintName="fk_property_landlords_property"/>
+    </changeSet>
+
+
+    <!-- Tenant -->
+    <changeSet id="create-tenants" author="jnmabjaia">
+        <createTable tableName="tenants">
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Tenant fields -->
+            <column name="property_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="landlord_uuid" type="VARCHAR(50)"/>
+            <column name="person_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_responsible" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="tenant_responsable_uuid" type="VARCHAR(50)"/>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+        </createTable>
+
+        <!-- Foreign keys -->
+        <addForeignKeyConstraint
+                baseTableName="tenants"
+                baseColumnNames="property_uuid"
+                referencedTableName="properties"
+                referencedColumnNames="uuid"
+                constraintName="fk_tenants_property"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tenants"
+                baseColumnNames="landlord_uuid"
+                referencedTableName="property_landlords"
+                referencedColumnNames="uuid"
+                constraintName="fk_tenants_landlord"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tenants"
+                baseColumnNames="person_uuid"
+                referencedTableName="person"
+                referencedColumnNames="uuid"
+                constraintName="fk_tenants_person"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tenants"
+                baseColumnNames="tenant_responsable_uuid"
+                referencedTableName="tenants"
+                referencedColumnNames="uuid"
+                constraintName="fk_tenant_responsable"/>
+    </changeSet>
+
+    <!-- Add nuit column to complexes -->
+    <changeSet id="add-nuit-to-complexes" author="jnmabjaia">
+        <addColumn tableName="complexes">
+            <column name="nuit" type="VARCHAR(20)"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- UserComplex -->
+    <changeSet id="create-user-complexes" author="jnmabjaia">
+        <createTable tableName="user_complexes">
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- UserComplex fields -->
+            <column name="user_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="complex_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_type" type="VARCHAR(50)"/>
+        </createTable>
+
+        <!-- Foreign keys -->
+        <addForeignKeyConstraint
+                baseTableName="user_complexes"
+                baseColumnNames="user_uuid"
+                referencedTableName="users"
+                referencedColumnNames="uuid"
+                constraintName="fk_user_complexes_user"/>
+
+        <addForeignKeyConstraint
+                baseTableName="user_complexes"
+                baseColumnNames="complex_uuid"
+                referencedTableName="complexes"
+                referencedColumnNames="uuid"
+                constraintName="fk_user_complexes_complex"/>
+    </changeSet>
+
+    <!-- ComplexCodes -->
+    <changeSet id="create-complex-codes" author="jnmabjaia">
+        <createTable tableName="complex_codes">
+
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- ComplexCode fields -->
+            <column name="code_link" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="complex_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="is_used" type="BOOLEAN" defaultValueBoolean="false"/>
+
+            <column name="role_type" type="VARCHAR(50)"/>
+
+            <column name="property_uuid" type="VARCHAR(50)"/>
+
+            <column name="tenant_uuid" type="VARCHAR(50)"/>
+
+            <column name="expiry_date" type="TIMESTAMP"/>
+
+            <column name="used_by" type="VARCHAR(50)"/>
+
+            <column name="email_destination" type="VARCHAR(255)"/>
+
+        </createTable>
+
+        <!-- Foreign keys -->
+        <addForeignKeyConstraint
+                baseTableName="complex_codes"
+                baseColumnNames="complex_uuid"
+                referencedTableName="complexes"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_codes_complex"/>
+
+        <addForeignKeyConstraint
+                baseTableName="complex_codes"
+                baseColumnNames="property_uuid"
+                referencedTableName="properties"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_codes_property"
+                deferrable="false" initiallyDeferred="false"/>
+
+        <addForeignKeyConstraint
+                baseTableName="complex_codes"
+                baseColumnNames="tenant_uuid"
+                referencedTableName="tenants"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_codes_tenant"
+                deferrable="false" initiallyDeferred="false"/>
+
+        <addForeignKeyConstraint
+                baseTableName="complex_codes"
+                baseColumnNames="used_by"
+                referencedTableName="users"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_codes_used_by"
+                deferrable="false" initiallyDeferred="false"/>
+
+    </changeSet>
+
+    <changeSet id="add-property-to-user-complexes" author="jnmabjaia">
+
+        <addColumn tableName="user_complexes">
+            <column name="property_uuid" type="VARCHAR(50)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint
+                baseTableName="user_complexes"
+                baseColumnNames="property_uuid"
+                referencedTableName="properties"
+                referencedColumnNames="uuid"
+                constraintName="fk_user_complexes_property"/>
+    </changeSet>
+
+    <changeSet id="add-dates-property-landlord" author="jnmabjaia">
+
+        <addColumn tableName="property_landlords">
+            <column name="start_date" type="DATETIME"/>
+        </addColumn>
+
+        <addColumn tableName="property_landlords">
+            <column name="end_date" type="DATETIME"/>
+        </addColumn>
+
+    </changeSet>
+
+    <changeSet id="add-quant-blocks-to-complexes" author="jnmabjaia">
+        <addColumn tableName="complexes">
+            <column name="quant_blocks" type="INT" defaultValueNumeric="1"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create-complex-blocks" author="jnmabjaia">
+        <createTable tableName="complex_blocks">
+
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- ComplexBlock fields -->
+            <column name="block_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="quant_units" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="block_type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="block_status" type="VARCHAR(20)" defaultValue="ACTIVE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="complex_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Unique constraint -->
+        <addUniqueConstraint
+                tableName="complex_blocks"
+                columnNames="complex_uuid, block_name"
+                constraintName="uk_complex_blocks_complex_blockname"/>
+
+        <!-- FK -->
+        <addForeignKeyConstraint
+                baseTableName="complex_blocks"
+                baseColumnNames="complex_uuid"
+                referencedTableName="complexes"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_blocks_complex"/>
+    </changeSet>
+
+    <changeSet id="add-block-to-properties" author="jnmabjaia">
+        <addColumn tableName="properties">
+            <column name="block_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint
+                baseTableName="properties"
+                baseColumnNames="block_uuid"
+                referencedTableName="complex_blocks"
+                referencedColumnNames="uuid"
+                constraintName="fk_properties_block"/>
+    </changeSet>
+
+    <!-- Adiciona campos para otimizar queries em Property -->
+    <changeSet id="add-owner-tenant-fields-to-properties" author="jnmabjaia">
+        <addColumn tableName="properties">
+            <column name="has_owner" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="has_tenant" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="owner_uuid" type="VARCHAR(50)"/>
+            <column name="tenant_uuid" type="VARCHAR(50)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="remove-unique-properties" author="jnmabjaia">
+        <dropUniqueConstraint
+                tableName="properties"
+                constraintName="uk_properties_complex_propertyid"/>
+    </changeSet>
+
+    <changeSet id="add-status-to-complexes" author="jnmabjaia">
+        <addColumn tableName="complexes">
+            <column name="status" type="VARCHAR(20)" defaultValue="INACTIVE">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-is-responsible-to-property-landlords" author="jnmabjaia">
+        <addColumn tableName="property_landlords">
+            <column name="is_responsible" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-tenant-name-to-properties" author="jnmabjaia">
+        <addColumn tableName="properties">
+            <column name="tenant_name" type="VARCHAR(150)" defaultValue="">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-complex-administrator-fields" author="jnmabjaia">
+        <addColumn tableName="complexes">
+            <column name="complex_administrator_uuid" type="VARCHAR(50)"/>
+        </addColumn>
+
+        <addColumn tableName="complexes">
+            <column name="complex_administrator_name" type="VARCHAR(150)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-admin-flags-to-user-complexes" author="jnmabjaia">
+
+        <addColumn tableName="user_complexes">
+            <column name="is_complex_administrator" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+        <addColumn tableName="user_complexes">
+            <column name="is_property_administrator" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+    </changeSet>
+
+    <changeSet id="drop-unique-complex-short-name" author="jnmabjaia">
+        <dropUniqueConstraint
+                tableName="complexes"
+                constraintName="complexes_complex_short_name_key"/>
+    </changeSet>
+
+    <!-- PropertyWorker -->
+    <changeSet id="create-property-workers" author="jnmabjaia">
+
+        <createTable tableName="property_workers">
+
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Relations -->
+            <column name="property_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="user_uuid" type="VARCHAR(50)"/>
+
+            <column name="person_uuid" type="VARCHAR(50)"/>
+
+            <!-- Worker fields -->
+            <column name="worker_sequence_number" type="INT"/>
+
+            <column name="worker_id_book" type="VARCHAR(100)"/>
+
+            <column name="worker_start_date" type="TIMESTAMP"/>
+
+            <column name="worker_end_date" type="TIMESTAMP"/>
+
+            <column name="worker_access_card" type="VARCHAR(100)"/>
+
+            <column name="is_worker_access_card_active"
+                    type="BOOLEAN"
+                    defaultValueBoolean="false"/>
+
+            <column name="aditional_info" type="TEXT"/>
+
+        </createTable>
+
+        <!-- Foreign keys -->
+        <addForeignKeyConstraint
+                baseTableName="property_workers"
+                baseColumnNames="property_uuid"
+                referencedTableName="properties"
+                referencedColumnNames="uuid"
+                constraintName="fk_property_workers_property"/>
+
+        <addForeignKeyConstraint
+                baseTableName="property_workers"
+                baseColumnNames="user_uuid"
+                referencedTableName="users"
+                referencedColumnNames="uuid"
+                constraintName="fk_property_workers_user"/>
+
+        <addForeignKeyConstraint
+                baseTableName="property_workers"
+                baseColumnNames="person_uuid"
+                referencedTableName="person"
+                referencedColumnNames="uuid"
+                constraintName="fk_property_workers_person"/>
+
+    </changeSet>
+
+    <changeSet id="add-index-property-workers-property" author="jnmabjaia">
+        <createIndex
+                tableName="property_workers"
+                indexName="idx_property_workers_property">
+            <column name="property_uuid"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- UploadedFile -->
+    <changeSet id="create-uploaded-files" author="jnmabjaia">
+
+        <createTable tableName="uploaded_files">
+
+            <!-- BaseEntity fields -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="created_by" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- UploadedFile fields -->
+            <column name="original_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="stored_name" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="file_extension" type="VARCHAR(10)"/>
+
+            <column name="content_type" type="VARCHAR(100)"/>
+
+            <column name="file_size" type="BIGINT"/>
+
+            <column name="file_type" type="VARCHAR(50)"/>
+
+            <column name="relative_path" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Associação genérica -->
+            <column name="entity_type" type="VARCHAR(50)"/>
+            <column name="entity_uuid" type="VARCHAR(50)"/>
+
+        </createTable>
+
+        <!-- Índices para performance -->
+        <createIndex
+                tableName="uploaded_files"
+                indexName="idx_uploaded_files_entity">
+            <column name="entity_type"/>
+            <column name="entity_uuid"/>
+        </createIndex>
+
+        <createIndex
+                tableName="uploaded_files"
+                indexName="idx_uploaded_files_file_type">
+            <column name="file_type"/>
+        </createIndex>
+
+    </changeSet>
+
+
+</databaseChangeLog>

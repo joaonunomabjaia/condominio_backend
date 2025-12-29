@@ -1,0 +1,1 @@
+import{au as a,R as i,a2 as s,aF as r,g as c}from"./index-CjLUaTJS.js";function m(){let e;const o=c();function t(){e=void 0}return a(t),i(t),{removeTick:t,registerTick(n){e=n,s(()=>{e===n&&(r(o)===!1&&e(),e=void 0)})}}}export{m as u};

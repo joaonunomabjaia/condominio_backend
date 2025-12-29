@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.4.xsd">
+
+
+    <!-- Bank -->
+    <changeSet id="create-banks" author="jnmabjaia">
+
+        <createTable tableName="banks">
+
+            <!-- BaseEntity -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Bank fields -->
+            <column name="bank_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="bank_full_name" type="VARCHAR(255)"/>
+
+            <column name="bank_code" type="VARCHAR(50)"/>
+
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="banks"
+                columnNames="bank_name"
+                constraintName="uk_banks_bank_name"/>
+    </changeSet>
+
+    <!-- BankBranch -->
+    <changeSet id="create-bank-branches" author="jnmabjaia">
+
+        <createTable tableName="bank_branches">
+
+            <!-- BaseEntity -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Branch fields -->
+            <column name="branch_name" type="VARCHAR(150)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="branch_address_line1" type="VARCHAR(150)"/>
+            <column name="branch_address_line2" type="VARCHAR(150)"/>
+            <column name="branch_town" type="VARCHAR(100)"/>
+            <column name="branch_code" type="VARCHAR(100)"/>
+
+            <!-- Relation -->
+            <column name="bank_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="bank_branches"
+                columnNames="branch_name, bank_uuid"
+                constraintName="uk_bank_branches_name_bank"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bank_branches"
+                baseColumnNames="bank_uuid"
+                referencedTableName="banks"
+                referencedColumnNames="uuid"
+                constraintName="fk_bank_branches_bank"/>
+    </changeSet>
+
+    <!-- AccountType -->
+    <changeSet id="create-account-types" author="jnmabjaia">
+
+        <createTable tableName="account_types">
+
+            <!-- BaseEntity -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- AccountType fields -->
+            <column name="account_type_description" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="account_types"
+                columnNames="account_type_description"
+                constraintName="uk_account_types_description"/>
+    </changeSet>
+
+    <!-- ComplexBankAccount -->
+    <changeSet id="create-complex-bank-accounts" author="jnmabjaia">
+
+        <createTable tableName="complex_bank_accounts">
+
+            <!-- BaseEntity -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Relations -->
+            <column name="complex_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="bank_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="bank_branch_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="account_type_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Account fields -->
+            <column name="account_number" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="account_name" type="VARCHAR(150)"/>
+            <column name="account_nib" type="VARCHAR(50)"/>
+
+            <column name="accountable_balance" type="DECIMAL(14,2)" defaultValueNumeric="0.00"/>
+            <column name="available_balance" type="DECIMAL(14,2)" defaultValueNumeric="0.00"/>
+
+            <column name="last_reconciliation_date" type="TIMESTAMP"/>
+
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="complex_bank_accounts"
+                columnNames="complex_uuid, account_number"
+                constraintName="uk_complex_accounts_number"/>
+
+        <addForeignKeyConstraint
+                baseTableName="complex_bank_accounts"
+                baseColumnNames="complex_uuid"
+                referencedTableName="complexes"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_accounts_complex"/>
+
+        <addForeignKeyConstraint
+                baseTableName="complex_bank_accounts"
+                baseColumnNames="bank_uuid"
+                referencedTableName="banks"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_accounts_bank"/>
+
+        <addForeignKeyConstraint
+                baseTableName="complex_bank_accounts"
+                baseColumnNames="bank_branch_uuid"
+                referencedTableName="bank_branches"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_accounts_branch"/>
+
+        <addForeignKeyConstraint
+                baseTableName="complex_bank_accounts"
+                baseColumnNames="account_type_uuid"
+                referencedTableName="account_types"
+                referencedColumnNames="uuid"
+                constraintName="fk_complex_accounts_account_type"/>
+    </changeSet>
+
+    <!-- ContributionStatus -->
+    <changeSet id="create-contribution-statuses" author="jnmabjaia">
+
+        <createTable tableName="contribution_statuses">
+
+            <!-- BaseEntity -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Fields -->
+            <column name="contribution_description" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="contribution_statuses"
+                columnNames="contribution_description"
+                constraintName="uk_contribution_status_description"/>
+    </changeSet>
+
+    <!-- Contribution -->
+    <changeSet id="create-contributions" author="jnmabjaia">
+
+        <createTable tableName="contributions">
+
+            <!-- BaseEntity -->
+            <column name="uuid" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(50)"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+
+            <!-- Relations -->
+            <column name="complex_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="property_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="contribution_status_uuid" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="pay_to_account_uuid" type="VARCHAR(50)"/>
+
+            <!-- Contribution fields -->
+            <column name="contribution_code" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="contribution_description" type="VARCHAR(255)"/>
+            <column name="contribution_details" type="TEXT"/>
+
+            <column name="debit_amount" type="DECIMAL(14,2)" defaultValueNumeric="0.00"/>
+            <column name="paid_amount" type="DECIMAL(14,2)" defaultValueNumeric="0.00"/>
+            <column name="balance" type="DECIMAL(14,2)" defaultValueNumeric="0.00"/>
+
+            <column name="request_date" type="TIMESTAMP"/>
+            <column name="due_date" type="TIMESTAMP"/>
+            <column name="last_payment_date" type="TIMESTAMP"/>
+
+            <column name="allow_partial_payment"
+                    type="BOOLEAN"
+                    defaultValueBoolean="false"/>
+
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="contributions"
+                columnNames="contribution_code"
+                constraintName="uk_contributions_code"/>
+
+        <addForeignKeyConstraint
+                baseTableName="contributions"
+                baseColumnNames="complex_uuid"
+                referencedTableName="complexes"
+                referencedColumnNames="uuid"
+                constraintName="fk_contributions_complex"/>
+
+        <addForeignKeyConstraint
+                baseTableName="contributions"
+                baseColumnNames="property_uuid"
+                referencedTableName="properties"
+                referencedColumnNames="uuid"
+                constraintName="fk_contributions_property"/>
+
+        <addForeignKeyConstraint
+                baseTableName="contributions"
+                baseColumnNames="contribution_status_uuid"
+                referencedTableName="contribution_statuses"
+                referencedColumnNames="uuid"
+                constraintName="fk_contributions_status"/>
+
+        <addForeignKeyConstraint
+                baseTableName="contributions"
+                baseColumnNames="pay_to_account_uuid"
+                referencedTableName="complex_bank_accounts"
+                referencedColumnNames="uuid"
+                constraintName="fk_contributions_account"/>
+    </changeSet>
+
+
+</databaseChangeLog>

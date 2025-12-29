@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+
+  openc-postgres:
+    image: postgres:15
+    container_name: openc-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  openc-backend:
+    build:
+      context: ./backend
+    container_name: openc-backend
+    depends_on:
+      openc-postgres:
+        condition: service_healthy
+    ports:
+      - "8097:8097"
+    env_file:
+      - .env
+    environment:
+      MICRONAUT_ENVIRONMENTS: docker
+    restart: always
+
+  openc-frontend:
+    build:
+      context: ./frontend
+    container_name: openc-frontend
+    ports:
+      - "9000:80"
+    depends_on:
+      - openc-backend
+    restart: always
+
+volumes:
+  postgres_data:

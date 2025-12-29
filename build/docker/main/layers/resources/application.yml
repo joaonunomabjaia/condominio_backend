@@ -1,0 +1,134 @@
+micronaut:
+  application:
+    name: PDD
+#    email:
+#      mailer:
+#        defaultMailer: sendgrid
+#        sendgrid:
+#          api-key: ${SENDGRID_API_KEY}
+  server:
+    port: 8097
+    host: 0.0.0.0
+    context-path: /api
+    cors:
+      enabled: true
+      configurations:
+        mycors:
+          allowed-origins: ${ALLOWED_ORIGINS}
+          allowed-methods:
+            - GET
+            - POST
+            - PATCH
+            - PUT
+            - DELETE
+            - OPTIONS
+            - PUT
+            - HEAD
+          allowed-headers:
+            - Content-Type
+            - Authorization
+          exposed-headers:
+            - Location
+            - Content-Disposition
+          max-age: 1800
+          allow-credentials: true
+
+  email:
+    mailer:
+      defaultMailer: smtp  # qualquer nome, aqui pode ser "smtp"
+      smtp:
+        host: ${SMTP_HOST}       # ex: 100.74.163.39
+        port: ${SMTP_PORT}       # ex: 25
+        username: ${SMTP_USER}   # usuário SMTP válido
+        password: ${SMTP_PASS}   # senha SMTP
+        tls: false               # false se mail2slack não precisa TLS
+        from: ${SMTP_FROM}       # ex: jnunomabjaia@gmail.com
+
+
+  security:
+    security:
+      intercept-url-map:
+        - access: isAnonymous()
+          pattern: /users/uploadperfil
+        - access: isAnonymous()
+          pattern: /users
+        - access: isAnonymous()
+          pattern: /swagger/**
+        - access: isAnonymous()
+          pattern: /swagger-ui/**
+        - access: isAnonymous()
+          pattern: /rapidoc/**
+    authentication: bearer
+    token:
+      jwt:
+        signatures:
+          secret:
+            generator:
+              secret: ${JWT_GENERATOR_SIGNATURE_SECRET:pleaseChangeThisSecretForANewOne}
+        generator:
+          access-token:
+            expiration: 900 # 15 minutes
+          refresh-token:
+            enabled: true
+            expiration: 604800 # 7 days
+
+    jms:
+      activemq:
+        artemis:
+          enabled: true
+          connection-string: tcp://localhost:61616
+    router:
+      static-resources:
+        swagger:
+          enabled: true
+          paths: classpath:META-INF/swagger
+          mapping: /swagger/**
+        swagger-ui:
+          enabled: true
+          paths: classpath:META-INF/swagger/views/swagger-ui
+          mapping: /swagger-ui/**
+        rapidoc:
+          enabled: true
+          paths: classpath:META-INF/swagger/views/rapidoc
+          mapping: /rapidoc/**
+
+
+datasources:
+  default:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    db-type: postgres
+    schema-generate: NONE
+    maximum-pool-size: 50
+    minimum-idle: 5
+
+liquibase:
+  datasources:
+    default:
+      enabled: true
+      change-log: classpath:db/liquibase-changelog.xml
+      drop-first: false
+
+# management endpoints settings
+endpoints:
+  swagger:
+    enabled: true
+  all:
+    enabled: false
+    sensitive: false
+  stop:
+    enabled: false
+
+# JSON settings
+jackson:
+  property-naming-strategy: LOWER_CAMEL_CASE
+  serialization:
+    writeDatesAsTimestamps: false
+    writeDatesWithZoneId: true
+logger:
+  levels:
+    io.micronaut.serde: DEBUG
+
+

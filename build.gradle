@@ -1,0 +1,93 @@
+plugins {
+    id("com.github.johnrengelman.shadow") version "8.1.1"
+    id("io.micronaut.application") version "4.4.4"
+    id("io.micronaut.aot") version "4.4.4"
+}
+
+version = "0.1"
+group = "com.tres_m"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Core Micronaut
+    implementation("io.micronaut:micronaut-http-server-netty")
+    implementation("io.micronaut:micronaut-http-client")
+    implementation("io.micronaut:micronaut-http")
+    implementation("io.micronaut.validation:micronaut-validation")
+    annotationProcessor("io.micronaut:micronaut-http-validation")
+    annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
+
+    // JSON
+    implementation("io.micronaut.serde:micronaut-serde-jackson")
+
+    // JPA + PostgreSQL
+    implementation("io.micronaut.data:micronaut-data-jpa")
+    implementation("io.micronaut.data:micronaut-data-hibernate-jpa")
+    implementation("io.micronaut.sql:micronaut-jdbc-hikari")
+    runtimeOnly("org.postgresql:postgresql")
+
+    // Liquibase
+    implementation("io.micronaut.liquibase:micronaut-liquibase")
+    implementation("org.liquibase:liquibase-core")
+
+    // Segurança JWT
+    implementation("io.micronaut.security:micronaut-security-jwt")
+    implementation("io.reactivex.rxjava2:rxjava:2.2.21")
+    implementation("com.sun.mail:jakarta.mail:1.6.7")
+    implementation 'org.jsoup:jsoup:1.15.3'
+    implementation("org.springframework.security:spring-security-crypto:5.8.5")
+
+    // Swagger / OpenAPI
+    implementation("io.swagger.core.v3:swagger-annotations:2.1.11")
+    implementation("io.swagger.core.v3:swagger-models:2.1.11")
+    implementation("io.swagger.core.v3:swagger-integration:2.1.11")
+    implementation("io.swagger.core.v3:swagger-jaxrs2:2.1.11")
+    implementation("io.swagger.core.v3:swagger-core:2.1.11")
+
+    // Lombok
+    compileOnly("org.projectlombok:lombok")
+    annotationProcessor("org.projectlombok:lombok")
+
+    // Logging
+    runtimeOnly("ch.qos.logback:logback-classic")
+
+    // Testes
+    testImplementation("io.micronaut:micronaut-http-client")
+
+    implementation("io.micronaut.email:micronaut-email")
+    implementation("io.micronaut.email:micronaut-email-javamail")
+
+}
+
+application {
+    mainClass.set("com.tres_m.Application")
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion("17")
+    targetCompatibility = JavaVersion.toVersion("17")
+}
+
+graalvmNative.toolchainDetection = false
+
+micronaut {
+    runtime("netty")
+    testRuntime("junit5")
+    processing {
+        incremental.set(true)
+        annotations.add("com.tres_m.*")
+    }
+    aot {
+        optimizeServiceLoading.set(false)
+        convertYamlToJava.set(false)
+        precomputeOperations.set(true)
+        cacheEnvironment.set(true)
+        optimizeClassLoading.set(true)
+        deduceEnvironment.set(true)
+        optimizeNetty.set(true)
+        replaceLogbackXml.set(true)
+    }
+}
